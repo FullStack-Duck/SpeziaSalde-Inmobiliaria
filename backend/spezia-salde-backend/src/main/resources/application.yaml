@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  config:
+    import: optional:classpath:application-local.yaml
+  application:
+    name: spezia-salde-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/spezia_salde}
+    username: ${DATABASE_USER:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+spezia:
+  uploads-dir: uploads

@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+target/
+uploads/
+.idea/
+*.iml
+.env
+.env*.local
+**/application-local.yaml
+*.log
+.DS_Store
+Thumbs.db
+.vercel
