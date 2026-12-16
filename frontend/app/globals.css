@@ -16,3 +16,16 @@ body {
 }
 
 html { scroll-padding-top: 72px; }
+
+.hero-accent {
+  color: var(--color-navy);
+  background: linear-gradient(transparent 68%, var(--color-lime) 68%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@media (max-width: 63.99rem) {
+  .hero-overlay {
+    background: linear-gradient(105deg, rgb(255 255 255 / 95%), rgb(255 255 255 / 62%));
+  }
+  input, select, textarea { font-size: 16px; }
+}

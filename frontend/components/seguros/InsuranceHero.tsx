@@ -43,7 +43,7 @@ export function InsuranceHero() {
         sizes="100vw"
         className="object-cover object-[70%_center]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-white/20" />
+      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-white via-white/80 to-white/20" />
       <div className="relative mx-auto grid min-h-[460px] w-full max-w-[1180px] items-center gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div>
           <nav aria-label="Miga de pan" className="text-sm text-slate-500">
@@ -58,7 +58,7 @@ export function InsuranceHero() {
           <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] text-ink sm:text-5xl">
             Tu tranquilidad
             <br />
-            <span className="text-lime">en cada etapa</span>
+            <span className="hero-accent">en cada etapa</span>
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
             Te acompañamos con las mejores aseguradoras para que vos, tu familia y tus bienes estén siempre protegidos.

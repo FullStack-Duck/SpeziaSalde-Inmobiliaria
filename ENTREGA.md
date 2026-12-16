@@ -6,11 +6,12 @@ Marcar cada tarea después de verificarla. Conservar los datos de muestra hasta 
 
 ## 1. Navegación y celulares
 
-Implementados el menú, el encabezado fijo y los accesos filtrados. ESLint y TypeScript sin errores. La prueba local devolvió 6 ventas y 4 alquileres sin mezclar operaciones. Falta probar interacción móvil, Escape y restablecimiento en la versión de revisión.
-- [ ] Menú móvil accesible, encabezado fijo y cierre con Escape.
-- [ ] Comprar y Alquilar abren el catálogo filtrado. Comprobar también el restablecimiento.
-- [ ] Compactar filtros móviles y mejorar contraste sobre las fotos.
-- [ ] Evaluar acceso flotante a WhatsApp sin tapar formularios.
+Publicado y probado en Vercel el 16/12/2026. Pruebas en navegador con anchos de 320, 375, 390 y 1366 px. ESLint, TypeScript y compilación de Vercel aprobados.
+
+- [x] Menú móvil, encabezado fijo, cierre con Escape y navegación por las cinco secciones.
+- [x] Comprar y Alquilar muestran cuatro fichas cada uno. Limpiar recupera ocho. Ficha de Corrientes 76 accesible.
+- [x] Filtros móviles desplegables y mayor contraste de los títulos sobre las fotos.
+- [x] WhatsApp queda en el encabezado fijo para no cubrir formularios. Validar el número en la etapa 8.
 
 ## 2. Administración y documentos
 - [ ] Redirigir al login sin sesión válida y permitir cerrar sesión desde el panel.

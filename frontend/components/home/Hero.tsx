@@ -71,7 +71,7 @@ export function Hero() {
         sizes="100vw"
         className="object-cover object-[center_42%]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/45 to-transparent lg:from-white/70 lg:via-white/25" />
+      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-white/80 via-white/45 to-transparent lg:from-white/70 lg:via-white/25" />
 
       <div className="relative mx-auto flex min-h-[640px] w-full max-w-[1180px] items-center px-5 py-14 sm:px-6 lg:min-h-[620px] lg:py-0">
         <div className="max-w-[640px]">
@@ -83,7 +83,7 @@ export function Hero() {
             <br />
             el lugar para
             <br />
-            <span className="text-lime lg:whitespace-nowrap">tu próxima etapa</span>
+            <span className="hero-accent lg:whitespace-nowrap">tu próxima etapa</span>
           </h1>
           <p className="mt-5 max-w-[360px] text-[15px] leading-relaxed text-ink sm:text-base">
             Compra, venta y alquiler de propiedades. Asesoramiento en seguros para vos y todo lo que te importa.

@@ -12,7 +12,7 @@ export function AboutHero() {
         sizes="100vw"
         className="object-cover object-[80%_center]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10" />
+      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10" />
       <div className="relative mx-auto flex min-h-[440px] w-full max-w-[1180px] items-center px-5 py-14 sm:px-6">
         <div className="max-w-xl">
           <nav aria-label="Miga de pan" className="text-sm text-slate-500">
@@ -27,7 +27,7 @@ export function AboutHero() {
           <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] text-ink sm:text-5xl">
             Tu tranquilidad
             <br />
-            <span className="text-lime">es nuestro compromiso</span>
+            <span className="hero-accent">es nuestro compromiso</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">
             Te acompañamos en cada etapa, con un servicio cercano, profesional y personalizado.

@@ -37,7 +37,7 @@ export default async function PropiedadesPage({ searchParams }: PageProps<"/prop
             sizes="100vw"
             className="object-cover object-[70%_center]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/15" />
+          <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/15" />
           <div className="relative mx-auto flex min-h-[320px] w-full max-w-[1180px] flex-col justify-center px-5 py-12 sm:px-6">
             <nav aria-label="Miga de pan" className="text-sm text-slate-500">
               <Link href="/" className="hover:text-navy">
@@ -51,7 +51,7 @@ export default async function PropiedadesPage({ searchParams }: PageProps<"/prop
             <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] text-ink sm:text-5xl">
               Propiedades
               <br />
-              <span className="text-lime">en venta y alquiler</span>
+              <span className="hero-accent">en venta y alquiler</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
               Encontrá tu próximo hogar. Departamentos, casas, dúplex y más en las mejores zonas de Córdoba.

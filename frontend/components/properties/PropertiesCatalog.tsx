@@ -87,7 +87,26 @@ export function PropertiesCatalog({ properties, operation }: { properties: Prope
   const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   const zones = showMoreZones ? [...propertyZoneOptions, ...extraZoneOptions] : [...propertyZoneOptions];
 
+  const [expanded, setExpanded] = useState(false);
+  const hasFilters = applied.operations.length + applied.types.length + applied.zones.length > 0 || applied.priceMax !== null;
+
+  function resetFilters() {
+    setApplied(initialFilters);
+    setDraftOperations([]);
+    setDraftTypes([]);
+    setDraftZones([]);
+    setDraftPriceMax(500000);
+    setSearchOperation("todas");
+    setSearchType("Todos");
+    setSearchZone("Todas");
+    setSearchPrice("sin-limite");
+    setPage(1);
+    setExpanded(false);
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+
   function applySearch() {
+    setExpanded(false);
     const next: AppliedFilters = {
       operations: searchOperation === "todas" ? [] : [searchOperation as PropertyOperation],
       types: searchType === "Todos" ? [] : [searchType],
@@ -115,8 +134,17 @@ export function PropertiesCatalog({ properties, operation }: { properties: Prope
   return (
     <section className="relative z-10 -mt-8 bg-[#f5f7f8] pb-14">
       <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-6">
-        <form
-          className="grid gap-3 rounded-2xl bg-white p-4 shadow-[0_12px_32px_rgba(16,36,64,0.08)] md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1fr_auto] xl:items-end"
+        <div className="flex items-center gap-2 lg:hidden">
+          <button type="button" aria-expanded={expanded} aria-controls="busqueda"
+            onClick={() => setExpanded(!expanded)}
+            className="flex min-h-12 flex-1 items-center justify-between rounded-xl bg-navy px-4 text-sm font-bold text-white shadow-md">
+            {expanded ? "Cerrar filtros" : "Filtrar propiedades"}
+            <span aria-hidden="true" className="text-xl text-lime">{expanded ? "−" : "+"}</span>
+          </button>
+          {hasFilters && <button type="button" onClick={resetFilters} className="min-h-12 rounded-xl bg-white px-3 text-sm font-bold text-navy shadow-md">Limpiar</button>}
+        </div>
+        <form id="busqueda"
+          className={`${expanded ? "grid mt-3" : "hidden"} lg:mt-0 lg:grid gap-3 rounded-2xl bg-white p-4 shadow-[0_12px_32px_rgba(16,36,64,0.08)] md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1fr_auto] xl:items-end`}
           onSubmit={(event) => {
             event.preventDefault();
             applySearch();
@@ -137,7 +165,7 @@ export function PropertiesCatalog({ properties, operation }: { properties: Prope
           </FilterSelect>
           <FilterSelect label="Ubicación" value={searchZone} onChange={setSearchZone}>
             <option value="Todas">Todas las zonas</option>
-            {propertyZoneOptions.map((zone) => (
+            {[...propertyZoneOptions, ...extraZoneOptions].map((zone) => (
               <option key={zone} value={zone}>
                 {zone}
               </option>
@@ -159,7 +187,7 @@ export function PropertiesCatalog({ properties, operation }: { properties: Prope
         </form>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-          <aside className="rounded-2xl bg-white p-5 shadow-[0_8px_24px_rgba(16,36,64,0.05)]">
+          <aside className="hidden lg:block rounded-2xl bg-white p-5 shadow-[0_8px_24px_rgba(16,36,64,0.05)]">
             <FilterGroup title="Tipo de propiedad">
               {propertyTypeOptions.map((type) => (
                 <CheckRow
@@ -248,10 +276,11 @@ export function PropertiesCatalog({ properties, operation }: { properties: Prope
 
           <div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-lg font-bold text-ink">
+              <p aria-live="polite" className="text-lg font-bold text-ink">
                 {filtered.length} {filtered.length === 1 ? "propiedad encontrada" : "propiedades encontradas"}
               </p>
-              <label className="flex items-center gap-2 text-sm text-slate-500">
+              {hasFilters && <button type="button" onClick={resetFilters} className="hidden text-sm font-semibold text-navy underline lg:block">Limpiar filtros</button>}
+              <label className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
                 Ordenar por
                 <select
                   value={sort}
@@ -273,18 +302,7 @@ export function PropertiesCatalog({ properties, operation }: { properties: Prope
                 <p className="text-lg font-bold text-ink">No hay propiedades con esos filtros.</p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setApplied(initialFilters);
-                    setDraftOperations([]);
-                    setDraftTypes([]);
-                    setDraftZones([]);
-                    setDraftPriceMax(500000);
-                    setSearchOperation("todas");
-                    setSearchType("Todos");
-                    setSearchZone("Todas");
-                    setSearchPrice("sin-limite");
-                    setPage(1);
-                  }}
+                  onClick={resetFilters}
                   className="mt-4 inline-flex h-11 items-center rounded-lg bg-lime px-4 text-sm font-bold text-navy"
                 >
                   Ver todas

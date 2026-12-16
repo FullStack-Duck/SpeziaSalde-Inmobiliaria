@@ -12,7 +12,7 @@ export function ContactHero() {
         sizes="100vw"
         className="object-cover object-[75%_center]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/15" />
+      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/15" />
       <div className="relative mx-auto flex min-h-[380px] w-full max-w-[1180px] items-center px-5 py-14 sm:px-6">
         <div className="max-w-xl">
           <nav aria-label="Miga de pan" className="text-sm text-slate-500">
@@ -27,7 +27,7 @@ export function ContactHero() {
           <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] text-ink sm:text-5xl">
             Hablemos,
             <br />
-            <span className="text-lime">estamos para ayudarte</span>
+            <span className="hero-accent">estamos para ayudarte</span>
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
             Ya sea que quieras comprar, vender, alquilar o asegurarte, completá el formulario o comunicate con nosotros. Te responderemos lo antes posible.

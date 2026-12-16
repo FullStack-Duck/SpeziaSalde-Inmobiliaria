@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, whatsappHref } from "@/data/site";
@@ -22,16 +22,25 @@ function isCurrentPage(pathname: string, href: string) {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
   const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-navy text-white" onKeyDown={(event) => {
+    <header ref={header} className="sticky top-0 z-50 bg-navy text-white" onKeyDown={(event) => {
       if (event.key === "Escape" && open) {
         setOpen(false);
         toggle.current?.focus();
       }
     }} onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     }}>
       <div className="mx-auto flex h-[72px] w-full max-w-[1180px] items-center gap-2 px-3 sm:gap-6 sm:px-6">
         <Logo />
@@ -73,10 +82,10 @@ export function Header() {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-lime p-3 sm:px-4 sm:py-2 text-sm font-semibold text-navy transition-colors hover:bg-[#c5d420] lg:ml-2"
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-lime p-3.5 sm:px-4 sm:py-2 text-sm font-semibold text-navy transition-colors hover:bg-[#c5d420] lg:ml-2"
         >
           <WhatsAppIcon />
-          <span className="hidden min-[370px]:inline sm:hidden">WhatsApp</span>
+          <span className="hidden min-[390px]:inline sm:hidden">WhatsApp</span>
           <span className="hidden sm:inline">Hablá por WhatsApp</span>
         </a>
       </div>
