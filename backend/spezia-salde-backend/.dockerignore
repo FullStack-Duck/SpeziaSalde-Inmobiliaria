@@ -3,3 +3,5 @@ uploads
 .git
 .idea
 src/main/resources/application-local.yaml
+
+seguros-uploads
