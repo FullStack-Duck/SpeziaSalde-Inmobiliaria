@@ -70,14 +70,14 @@ export function AboutStory() {
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black/10" />
-            <div className="absolute left-1/2 top-[34%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
-              <svg viewBox="0 0 48 48" className="h-16 w-16" aria-hidden="true">
-                <path
-                  d="M34.5 13.2C32.2 8.6 26.8 6 20.8 6 12.4 6 7 10.6 7 17.2c0 5.6 3.8 8.8 12.2 10.8l6.2 1.6c4.8 1.2 7.2 2.8 7.2 5.8 0 3.6-3.6 6-9.2 6-6.2 0-9.8-2.6-11-7.2l-6.4 2.2c2 7.6 8.4 12 17.6 12 11 0 18.2-6 18.2-14.4 0-6.2-4-10-12.6-12.2l-6.6-1.8c-4.4-1.2-6.6-2.6-6.6-5.2 0-2.8 3-4.8 7.6-4.8 5.2 0 8.2 2 9.4 5.8l6.3-2.6z"
-                  fill="#3CB4E6"
-                />
-              </svg>
-              <span className="mt-1 text-sm font-extrabold tracking-[0.14em]">SPEZIA SALDE</span>
+            <div className="absolute left-1/2 top-[34%] w-[54%] max-w-[232px] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-ink/90 px-5 py-3 shadow-lg">
+              <Image
+                src="/images/brand/logo-horizontal-bajada-on-dark.png"
+                alt="Spezia Salde, broker inmobiliario y de seguros"
+                width={817}
+                height={290}
+                className="h-auto w-full"
+              />
             </div>
           </div>
 
