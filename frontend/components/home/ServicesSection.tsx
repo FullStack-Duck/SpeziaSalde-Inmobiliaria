@@ -2,7 +2,7 @@ const services = [
   {
     title: "Comprar",
     description: "Encontrá propiedades en venta",
-    href: "#propiedades",
+    href: "/propiedades?operacion=venta",
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M4 11.2 12 4l8 7.2" />
@@ -13,7 +13,7 @@ const services = [
   {
     title: "Alquilar",
     description: "Departamentos, casas y locales",
-    href: "#propiedades",
+    href: "/propiedades?operacion=alquiler",
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <circle cx="8" cy="8" r="3.2" />

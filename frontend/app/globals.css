@@ -14,3 +14,5 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+html { scroll-padding-top: 72px; }

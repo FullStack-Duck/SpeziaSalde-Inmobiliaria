@@ -47,9 +47,10 @@ function SearchIcon() {
   );
 }
 
-export function PropertiesCatalog({ properties }: { properties: Property[] }) {
-  const [applied, setApplied] = useState<AppliedFilters>(initialFilters);
-  const [draftOperations, setDraftOperations] = useState<PropertyOperation[]>([]);
+export function PropertiesCatalog({ properties, operation }: { properties: Property[]; operation?: PropertyOperation }) {
+  const operations = operation ? [operation] : [];
+  const [applied, setApplied] = useState<AppliedFilters>({ ...initialFilters, operations });
+  const [draftOperations, setDraftOperations] = useState<PropertyOperation[]>(operations);
   const [draftTypes, setDraftTypes] = useState<string[]>([]);
   const [draftZones, setDraftZones] = useState<string[]>([]);
   const [draftPriceMax, setDraftPriceMax] = useState(500000);
@@ -57,7 +58,7 @@ export function PropertiesCatalog({ properties }: { properties: Property[] }) {
   const [sort, setSort] = useState("recientes");
   const [page, setPage] = useState(1);
 
-  const [searchOperation, setSearchOperation] = useState("todas");
+  const [searchOperation, setSearchOperation] = useState<string>(operation ?? "todas");
   const [searchType, setSearchType] = useState("Todos");
   const [searchZone, setSearchZone] = useState("Todas");
   const [searchPrice, setSearchPrice] = useState("sin-limite");

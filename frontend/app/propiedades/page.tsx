@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   description: "Departamentos, casas y dúplex en venta y alquiler en Córdoba.",
 };
 
-export default async function PropiedadesPage() {
+export default async function PropiedadesPage({ searchParams }: PageProps<"/propiedades">) {
+  const { operacion } = await searchParams;
+  const operation = operacion === "venta" || operacion === "alquiler" ? operacion : undefined;
   let properties: Property[] = [];
   let loadError = false;
   try {
@@ -61,7 +63,7 @@ export default async function PropiedadesPage() {
             No pudimos cargar las propiedades. Revisá que el backend esté corriendo en el puerto 8080.
           </p>
         ) : (
-          <PropertiesCatalog properties={properties} />
+          <PropertiesCatalog key={operation ?? "todas"} operation={operation} properties={properties} />
         )}
         <SellPropertyCTA />
       </main>

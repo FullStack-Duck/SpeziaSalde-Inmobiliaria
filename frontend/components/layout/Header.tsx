@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, whatsappHref } from "@/data/site";
@@ -20,21 +21,44 @@ function isCurrentPage(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="bg-navy text-white">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1180px] items-center gap-6 px-5 sm:px-6">
+    <header className="sticky top-0 z-50 bg-navy text-white" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
+      <div className="mx-auto flex h-[72px] w-full max-w-[1180px] items-center gap-2 px-3 sm:gap-6 sm:px-6">
         <Logo />
 
-        <nav className="ml-auto hidden items-center gap-8 lg:flex" aria-label="Principal">
+        <button
+          ref={toggle}
+          type="button"
+          aria-expanded={open}
+          aria-controls="principal"
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          onClick={() => setOpen(!open)}
+          className="order-last grid size-11 shrink-0 place-items-center rounded-lg hover:bg-white/10 lg:hidden"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 5h18M3 12h18M3 19h18"} />
+          </svg>
+        </button>
+        <nav id="principal" className={`absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] flex-col overflow-y-auto bg-navy px-5 pb-3 shadow-lg lg:static lg:ml-auto lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-8 lg:overflow-visible lg:p-0 lg:shadow-none ${open ? "flex" : "hidden"}`} aria-label="Principal">
           {navItems.map((item) => {
             const active = isCurrentPage(pathname, item.href);
             return (
               <Link
                 key={item.href}
+                onClick={() => setOpen(false)}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative pb-1 text-[15px] font-medium text-white transition-colors hover:text-lime ${
+                className={`relative py-3 lg:pt-0 lg:pb-1 text-[15px] font-medium text-white transition-colors hover:text-lime ${
                   active ? "after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-lime" : ""
                 }`}
               >
@@ -45,13 +69,14 @@ export function Header() {
         </nav>
 
         <a
+          aria-label="Hablá por WhatsApp"
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-[#c5d420] lg:ml-2"
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-lime p-3 sm:px-4 sm:py-2 text-sm font-semibold text-navy transition-colors hover:bg-[#c5d420] lg:ml-2"
         >
           <WhatsAppIcon />
-          <span className="sm:hidden">WhatsApp</span>
+          <span className="hidden min-[370px]:inline sm:hidden">WhatsApp</span>
           <span className="hidden sm:inline">Hablá por WhatsApp</span>
         </a>
       </div>
