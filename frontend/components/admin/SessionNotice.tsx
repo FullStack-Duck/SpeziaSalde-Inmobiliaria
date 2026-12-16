@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { readSessionToken } from "@/lib/session";
 
-export function SessionNotice() {
-  const [missing, setMissing] = useState(false);
+export function subscribe(refresh: () => void) {
+  window.addEventListener("storage", refresh);
+  return () => window.removeEventListener("storage", refresh);
+}
 
-  useEffect(() => {
-    setMissing(readSessionToken() === "");
-  }, []);
+export function SessionNotice() {
+  const missing = useSyncExternalStore(subscribe, () => !readSessionToken(), () => false);
 
   if (!missing) {
     return null;

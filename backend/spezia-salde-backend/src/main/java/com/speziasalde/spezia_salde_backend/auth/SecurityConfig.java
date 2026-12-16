@@ -50,7 +50,7 @@ public class SecurityConfig {
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(HttpMethod.GET, "/api/health", "/api/propiedades", "/api/propiedades/**", "/uploads/**")
 						.permitAll()
-						.requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/consultas")
+						.requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/consultas", "/api/seguros", "/api/seguros/archivos")
 						.permitAll()
 						.anyRequest()
 						.authenticated())

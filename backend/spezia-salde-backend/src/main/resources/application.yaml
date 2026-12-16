@@ -25,3 +25,4 @@ spring:
 
 spezia:
   uploads-dir: uploads
+  insurance-dir: seguros-uploads

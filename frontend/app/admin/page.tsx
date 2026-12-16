@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryList } from "@/components/admin/InquiryList";
+import { InsuranceCaseList } from "@/components/admin/InsuranceCaseList";
 import { PropertyAdminList } from "@/components/admin/PropertyAdminList";
 import { SessionNotice } from "@/components/admin/SessionNotice";
 import { Footer } from "@/components/layout/Footer";
@@ -46,6 +47,7 @@ export default async function AdminPage() {
               <PropertyAdminList properties={properties} />
             )}
           </div>
+          <InsuranceCaseList />
           <InquiryList />
         </div>
       </main>

@@ -35,9 +35,9 @@ export const coverages = [
 
 export const insuranceFaqs = [
   {
-    question: "¿Qué aseguradoras trabajan?",
+    question: "¿Con qué aseguradoras trabajan?",
     answer:
-      "Trabajamos con las principales aseguradoras del mercado para armar una cobertura según lo que necesitás.",
+      "Trabajamos con Rivadavia, Sancor, MAPFRE, San Cristóbal, Mercantil Andina, El Norte, Federación Patronal, La Perseverancia, La Equitativa, Digna, Cooperación, ATM y San Patricio.",
   },
   {
     question: "¿Puedo combinar varios seguros?",
@@ -51,7 +51,7 @@ export const insuranceFaqs = [
   {
     question: "¿Qué documentación necesito?",
     answer:
-      "Con tus datos de contacto alcanza para empezar. Después te indicamos la documentación según el tipo de seguro.",
+      "Para un auto o una moto: DNI y tarjeta verde de ambos lados, código postal, barrio, medio de pago y fotos del vehículo. Para un siniestro: fecha, lugar, relato, fotos de los daños y la documentación tuya y del tercero.",
   },
 ] as const;
 

@@ -5,6 +5,7 @@ dist/
 coverage/
 target/
 uploads/
+seguros-uploads/
 .idea/
 *.iml
 .env

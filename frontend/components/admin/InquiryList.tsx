@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { subscribe } from "./SessionNotice";
 import { readSessionToken } from "@/lib/session";
 
 type Inquiry = {
@@ -49,11 +50,12 @@ export function InquiryList() {
     }
   }
 
+  const hasSession = useSyncExternalStore(subscribe, () => !!readSessionToken(), () => false);
+
   useEffect(() => {
     const token = readSessionToken();
     if (!token) {
-      setInquiries([]);
-      setError("Iniciá sesión para ver las consultas.");
+      // SessionNotice provides the sign-in link above the lists.
       return;
     }
 
@@ -71,7 +73,9 @@ export function InquiryList() {
         setError("No pudimos hablar con el servidor.");
         setInquiries([]);
       });
-  }, []);
+  }, [hasSession]);
+
+  if (!hasSession) return null;
 
   return (
     <div className="mt-6 rounded-2xl bg-white p-6 shadow-[0_12px_36px_rgba(16,36,64,0.06)] sm:p-8">
